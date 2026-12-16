@@ -15,3 +15,11 @@ pip install -r requirements-dev.txt
 ```bash
 python -m pytest -v
 ```
+
+## Couverture (lignes et branches)
+
+```bash
+python -m pytest --cov --cov-report=term-missing
+```
+
+La configuration (branches activées, exclusions) est dans `pyproject.toml`.

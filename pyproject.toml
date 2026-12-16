@@ -1,0 +1,11 @@
+[tool.coverage.run]
+source = ["futils"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = [
+    # Les Protocol ne contiennent que des signatures (corps `pass`) :
+    # il n'y a aucune logique à tester, ce n'est pas du code mort mais un contrat.
+    "class .*\\(Protocol\\):",
+]
