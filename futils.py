@@ -59,8 +59,9 @@ class FileExplorer(FileListProvider):
 
     def _set_current_path(self, path: str) -> None:
         """Set current path and update the contents of the current directory"""
+        contents = os.listdir(path)  # peut échouer : ne rien modifier avant
         self.current_path = path
-        self.current_directory_contents = os.listdir(self.current_path)
+        self.current_directory_contents = contents
 
     def display_directory_contents(self) -> None:
         """Display contents of the current directory"""
@@ -79,6 +80,8 @@ class FileExplorer(FileListProvider):
     def navigate(self, index: int) -> None:
         """Navigate to a subdirectory"""
         try:
+            if not 0 <= index < len(self.current_directory_contents):
+                raise IndexError(f"invalid index {index}")
             selected_element = self.current_directory_contents[index]
             full_path = os.path.join(self.current_path, selected_element)
             
