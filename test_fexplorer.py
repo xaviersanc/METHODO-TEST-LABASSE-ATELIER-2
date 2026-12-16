@@ -118,7 +118,7 @@ class TestFileExplorer(unittest.TestCase):
         printed = self.run_and_capture(test.navigate, 2)
 
         self.assertEqual("/home/u", test.current_path)
-        self.assertTrue(printed.startswith("Navigation error:"))
+        self.assertEqual("Navigation error: invalid index 2\n", printed)
 
     def test_navigate_negative_index_is_rejected(self):
         test = FileExplorer()
@@ -126,7 +126,7 @@ class TestFileExplorer(unittest.TestCase):
         printed = self.run_and_capture(test.navigate, -2)
 
         self.assertEqual("/home/u", test.current_path)
-        self.assertTrue(printed.startswith("Navigation error:"))
+        self.assertEqual("Navigation error: invalid index -2\n", printed)
 
     def test_navigate_failure_keeps_path_and_contents_in_sync(self):
         test = FileExplorer()
