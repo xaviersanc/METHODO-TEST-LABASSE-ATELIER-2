@@ -14,3 +14,8 @@ exclude_also = [
     "class FileSelector\\b.*:",
     "class FileExplorer\\b.*:",
 ]
+
+[tool.mutmut]
+source_paths = ["futils.py"]
+pytest_add_cli_args_test_selection = ["test_futils.py"]
+also_copy = ["ui.py"]
