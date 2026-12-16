@@ -20,14 +20,16 @@ class TestFileExplorer(unittest.TestCase):
     def setUp(self):
         self.listdir_failures = {}
         self.isdir_error = None
+        mocks = {}
         for target, fake in [
             ("futils.os.path.expanduser", lambda p: "/home/u"),
             ("futils.os.listdir", self.fake_listdir),
             ("futils.os.path.isdir", self.fake_isdir),
         ]:
             patcher = patch(target, side_effect=fake)
-            patcher.start()
+            mocks[target] = patcher.start()
             self.addCleanup(patcher.stop)
+        self.expanduser = mocks["futils.os.path.expanduser"]
 
     def fake_listdir(self, path):
         if path in self.listdir_failures:
@@ -54,6 +56,7 @@ class TestFileExplorer(unittest.TestCase):
 
         self.assertEqual("/home/u", test.current_path)
         self.assertEqual(["docs", "a.txt"], test.current_directory_contents)
+        self.expanduser.assert_called_once_with("~")
 
     # ------------------------------------------------------------------
     # display_directory_contents
