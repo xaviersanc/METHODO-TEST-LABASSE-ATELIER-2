@@ -28,10 +28,9 @@ La configuration (branches activées, exclusions) est dans `pyproject.toml`.
 
 ```bash
 mutmut run
-mutmut results      # liste les mutants survivants ("no tests" = code hors périmètre)
+mutmut results      # liste les mutants survivants
 mutmut show <nom>   # affiche le diff d'un mutant
 ```
 
-Configuration dans `pyproject.toml` (`[tool.mutmut]`). Résultat actuel sur `FileManager` :
-51 mutants, tous tués, aucun survivant. Les mutants « no tests » concernent
-`FileSelector` et `FileExplorer`, hors périmètre de l'atelier.
+Configuration dans `pyproject.toml` (`[tool.mutmut]`). Résultat actuel sur `futils.py` :
+131 mutants, tous tués.

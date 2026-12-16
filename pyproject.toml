@@ -12,7 +12,7 @@ exclude_also = [
 
 [tool.mutmut]
 source_paths = ["futils.py"]
-pytest_add_cli_args_test_selection = ["test_futils.py"]
+pytest_add_cli_args_test_selection = ["test_futils.py", "test_fselector.py", "test_fexplorer.py"]
 also_copy = ["ui.py"]
 
 [tool.pytest.ini_options]
