@@ -8,4 +8,9 @@ exclude_also = [
     # Les Protocol ne contiennent que des signatures (corps `pass`) :
     # il n'y a aucune logique à tester, ce n'est pas du code mort mais un contrat.
     "class .*\\(Protocol\\):",
+    # Hors périmètre de l'atelier 2 (qui cible FileManager) : FileSelector écrit
+    # sur la sortie standard et FileExplorer lit le vrai système de fichiers,
+    # ce ne sont pas des tests unitaires isolés de FileManager.
+    "class FileSelector\\b.*:",
+    "class FileExplorer\\b.*:",
 ]
